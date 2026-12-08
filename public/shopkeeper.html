@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopkeeper Dashboard | MediAlert</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body class="dashboard-page" data-required-role="shopkeeper">
+  <nav class="navbar navbar-expand-lg app-navbar">
+    <div class="container-fluid page-container">
+      <a class="brand brand-dark" href="/shopkeeper.html"><span class="brand-mark"><i class="bi bi-capsule"></i><i class="bi bi-plus-lg"></i></span><span>MediAlert</span></a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="user-greeting d-none d-sm-inline">Hello, <strong data-user-name>Shopkeeper</strong></span>
+        <button class="btn btn-outline-secondary btn-sm" data-logout><i class="bi bi-box-arrow-right me-1"></i>Log out</button>
+      </div>
+    </div>
+  </nav>
+  <main class="container-fluid page-container py-4 py-lg-5">
+    <div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div><div class="eyebrow">SHOPKEEPER WORKSPACE</div><h1>Medicine dashboard</h1><p class="text-secondary mb-0">Manage your inventory and stay ahead of expiry dates.</p></div>
+      <span class="date-chip"><i class="bi bi-calendar3 me-2"></i><span id="today-label"></span></span>
+    </div>
+    <div id="page-alert" class="alert d-none" role="alert"></div>
+    <section class="row g-3 mb-4">
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon stat-teal"><i class="bi bi-capsule"></i></div><div class="stat-label">Total medicines</div><div class="stat-value" id="total-count">0</div><div class="stat-foot">In your inventory</div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon stat-red"><i class="bi bi-alarm"></i></div><div class="stat-label">Expiring in 7 days</div><div class="stat-value" id="week-count">0</div><div class="stat-foot">Needs your attention</div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon stat-orange"><i class="bi bi-hourglass-split"></i></div><div class="stat-label">Expiring in 30 days</div><div class="stat-value" id="month-count">0</div><div class="stat-foot">Coming up soon</div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon stat-gray"><i class="bi bi-calendar-x"></i></div><div class="stat-label">Expired</div><div class="stat-value" id="expired-count">0</div><div class="stat-foot">Remove from active stock</div></div></div>
+    </section>
+    <div class="row g-4 align-items-start">
+      <div class="col-xl-8">
+        <section class="panel-card mb-4">
+          <div class="panel-heading"><div><div class="eyebrow">INVENTORY</div><h2 id="medicine-form-title">Add a medicine</h2></div><span class="panel-heading-icon"><i class="bi bi-plus-circle"></i></span></div>
+          <form id="medicine-form">
+            <input id="medicine-id" type="hidden">
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="medicine-name">Medicine name</label><input class="form-control" id="medicine-name" name="name" maxlength="150" required></div>
+              <div class="col-md-3"><label class="form-label" for="batch-no">Batch number</label><input class="form-control" id="batch-no" name="batch_no" maxlength="80" required></div>
+              <div class="col-md-3"><label class="form-label" for="category">Category</label><select class="form-select" id="category" name="category" required><option>Tablet</option><option>Syrup</option><option>Injection</option><option>Ointment</option><option>Capsule</option></select></div>
+              <div class="col-sm-3"><label class="form-label" for="quantity">Quantity</label><input class="form-control" id="quantity" name="quantity" type="number" min="0" step="1" required></div>
+              <div class="col-sm-3"><label class="form-label" for="price">Price (₹)</label><input class="form-control" id="price" name="price" type="number" min="0" step="0.01" required></div>
+              <div class="col-sm-3"><label class="form-label" for="mfg-date">Mfg. date</label><input class="form-control" id="mfg-date" name="mfg_date" type="date" required></div>
+              <div class="col-sm-3"><label class="form-label" for="expiry-date">Expiry date</label><input class="form-control" id="expiry-date" name="expiry_date" type="date" required></div>
+              <div class="col-md-6"><label class="form-label" for="supplier">Supplier</label><input class="form-control" id="supplier" name="supplier" maxlength="150"></div>
+              <div class="col-md-6"><label class="form-label" for="dosage">Dosage</label><input class="form-control" id="dosage" name="dosage" maxlength="255" placeholder="e.g. As directed by a doctor"></div>
+              <div class="col-md-4"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" rows="2"></textarea></div>
+              <div class="col-md-4"><label class="form-label" for="how-to-use">How to use</label><textarea class="form-control" id="how-to-use" name="how_to_use" rows="2"></textarea></div>
+              <div class="col-md-4"><label class="form-label" for="side-effects">Side effects</label><textarea class="form-control" id="side-effects" name="side_effects" rows="2"></textarea></div>
+            </div>
+            <div class="d-flex gap-2 mt-4"><button class="btn btn-teal" type="submit" id="save-medicine"><i class="bi bi-plus-lg me-2"></i>Add medicine</button><button class="btn btn-light d-none" id="cancel-edit" type="button">Cancel edit</button></div>
+          </form>
+        </section>
+        <section class="panel-card">
+          <div class="panel-heading panel-heading-wrap"><div><div class="eyebrow">YOUR STOCK</div><h2>Medicine inventory</h2></div><span class="count-pill" id="inventory-count">0 items</span></div>
+          <div class="filter-row mb-3">
+            <div class="search-control"><i class="bi bi-search"></i><input class="form-control" id="inventory-search" placeholder="Search name or batch…" aria-label="Search inventory"></div>
+            <select class="form-select filter-select" id="inventory-category" aria-label="Filter by category"><option value="">All categories</option><option>Tablet</option><option>Syrup</option><option>Injection</option><option>Ointment</option><option>Capsule</option></select>
+            <select class="form-select filter-select" id="inventory-expiry" aria-label="Filter by expiry"><option value="">All expiry dates</option><option value="expired">Expired</option><option value="7">Expiring in 7 days</option><option value="30">Expiring in 30 days</option><option value="safe">Safe</option></select>
+          </div>
+          <div class="table-responsive">
+            <table class="table inventory-table align-middle mb-0"><thead><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Price</th><th>Expiry</th><th>Status</th><th class="text-end">Actions</th></tr></thead><tbody id="inventory-body"></tbody></table>
+          </div>
+          <div class="empty-state d-none" id="inventory-empty"><i class="bi bi-inboxes"></i><p>No medicines match your filters.</p></div>
+        </section>
+      </div>
+      <aside class="col-xl-4">
+        <section class="reminder-panel">
+          <div class="reminder-heading"><div class="reminder-bell"><i class="bi bi-bell"></i></div><div><h2>Expiring soon</h2><p>Medicines due within 30 days</p></div></div>
+          <div id="reminder-list" class="reminder-list"></div>
+          <div class="reminder-empty d-none" id="reminder-empty"><i class="bi bi-check2-circle"></i><p>You're all caught up!</p><span>No medicines expiring in the next 30 days.</span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
